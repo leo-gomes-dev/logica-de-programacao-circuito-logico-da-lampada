@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lógica de Programação: Circuito da Lâmpada</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Circuito Lógico da Lâmpada</h1>
+        <p class="subtitulo">Alterne as chaves e programe os operadores no arquivo <code>script.js</code></p>
+
+        <!-- Área Visual da Lâmpada -->
+        <div class="lampada-container">
+            <div id="lampada" class="lampada apagada"></div>
+            <p id="status-texto">Status: APAGADA</p>
+        </div>
+
+        <!-- Seletor de Desafio / Porta Lógica -->
+        <div class="controles">
+            <label for="modo">Escolha o Circuito (Operador):</label>
+            <select id="modo" onchange="atualizarCircuito()">
+                <option value="AND">Porta AND (&&) - Chave A E Chave B</option>
+                <option value="OR">Porta OR (||) - Chave A OU Chave B</option>
+                <option value="NOT">Porta NOT (!) - Inversor (Apenas Chave A)</option>
+                <option value="DESAFIO">Desafio Extra: (A OU B) E NÃO C</option>
+            </select>
+        </div>
+
+        <!-- Interruptores (Entradas Booleanas) -->
+        <div class="interruptores">
+            <label class="switch-card">
+                <span>Chave A</span>
+                <input type="checkbox" id="chaveA" onchange="atualizarCircuito()">
+                <span class="estado" id="estadoA">false</span>
+            </label>
+
+            <label class="switch-card" id="cardB">
+                <span>Chave B</span>
+                <input type="checkbox" id="chaveB" onchange="atualizarCircuito()">
+                <span class="estado" id="estadoB">false</span>
+            </label>
+
+            <label class="switch-card oculto" id="cardC">
+                <span>Chave C (Bloqueio)</span>
+                <input type="checkbox" id="chaveC" onchange="atualizarCircuito()">
+                <span class="estado" id="estadoC">false</span>
+            </label>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
